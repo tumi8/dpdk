@@ -848,6 +848,7 @@ rte_get_rx_ol_flag_list(uint64_t mask, char *buf, size_t buflen)
 const char *rte_get_tx_ol_flag_name(uint64_t mask)
 {
 	switch (mask) {
+	case RTE_MBUF_F_TX_NO_CRC_CSUM: return "RTE_MBUF_F_TX_NO_CRC_CSUM";
 	case RTE_MBUF_F_TX_VLAN: return "RTE_MBUF_F_TX_VLAN";
 	case RTE_MBUF_F_TX_IP_CKSUM: return "RTE_MBUF_F_TX_IP_CKSUM";
 	case RTE_MBUF_F_TX_TCP_CKSUM: return "RTE_MBUF_F_TX_TCP_CKSUM";
