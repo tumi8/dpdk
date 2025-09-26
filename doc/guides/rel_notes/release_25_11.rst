@@ -94,6 +94,7 @@ New Features
   The built-in help text function is available as a public function which can be reused by custom functions,
   if so desired.
 
+
 * **Added ethdev API to get link connector.**
 
   * Added API to report type of link connector for a port.
@@ -115,6 +116,11 @@ New Features
 
     By default, it reports ``RTE_ETH_LINK_CONNECTOR_NONE``
     unless driver specifies it.
+
+* **Added Huawei hinic3 net driver.**
+
+  * Added network driver for the Huawei SPx series Network Adapters.
+
 
 Removed Items
 -------------
