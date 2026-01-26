@@ -933,6 +933,7 @@ RTE_EXPORT_SYMBOL(rte_get_tx_ol_flag_name)
 const char *rte_get_tx_ol_flag_name(uint64_t mask)
 {
 	switch (mask) {
+	case RTE_MBUF_F_TX_NO_CRC_CSUM: return "RTE_MBUF_F_TX_NO_CRC_CSUM";
 	case RTE_MBUF_F_TX_VLAN: return "RTE_MBUF_F_TX_VLAN";
 	case RTE_MBUF_F_TX_IP_CKSUM: return "RTE_MBUF_F_TX_IP_CKSUM";
 	case RTE_MBUF_F_TX_TCP_CKSUM: return "RTE_MBUF_F_TX_TCP_CKSUM";

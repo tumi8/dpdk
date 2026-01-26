@@ -76,7 +76,8 @@
 #define IXGBE_TX_IEEE1588_TMST 0
 #endif
 /* Bit Mask to indicate what bits required for building TX context */
-#define IXGBE_TX_OFFLOAD_MASK (RTE_MBUF_F_TX_OUTER_IPV6 |		 \
+#define IXGBE_TX_OFFLOAD_MASK (RTE_MBUF_F_TX_NO_CRC_CSUM |		 \
+		RTE_MBUF_F_TX_OUTER_IPV6 |		\
 		RTE_MBUF_F_TX_OUTER_IPV4 |		 \
 		RTE_MBUF_F_TX_IPV6 |			 \
 		RTE_MBUF_F_TX_IPV4 |			 \
@@ -835,8 +836,9 @@ ixgbe_xmit_pkts(void *tx_queue, struct rte_mbuf **tx_pkts,
 		 * are only set in the last Data Descriptor:
 		 *   - IXGBE_TXD_CMD_RS
 		 */
-		cmd_type_len = IXGBE_ADVTXD_DTYP_DATA |
-			IXGBE_ADVTXD_DCMD_IFCS | IXGBE_ADVTXD_DCMD_DEXT;
+		cmd_type_len = IXGBE_ADVTXD_DTYP_DATA | IXGBE_ADVTXD_DCMD_DEXT;
+		if (!(ol_flags & RTE_MBUF_F_TX_NO_CRC_CSUM))
+			cmd_type_len |= IXGBE_ADVTXD_DCMD_IFCS;
 
 #ifdef RTE_LIBRTE_IEEE1588
 		if (ol_flags & RTE_MBUF_F_TX_IEEE1588_TMST)
