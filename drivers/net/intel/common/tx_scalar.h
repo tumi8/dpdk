@@ -420,7 +420,7 @@ ci_xmit_pkts(struct ci_tx_queue *txq,
 		tx_pkt = *tx_pkts++;
 
 		ol_flags = tx_pkt->ol_flags;
-		td_cmd = CI_TX_DESC_CMD_ICRC;
+		td_cmd = (ol_flags & RTE_MBUF_F_TX_NO_CRC_CSUM) ? 0 : CI_TX_DESC_CMD_ICRC;
 		td_tag = 0;
 		l2_len = (ol_flags & RTE_MBUF_F_TX_TUNNEL_MASK &&
 					!(ol_flags & RTE_MBUF_F_TX_SEC_OFFLOAD)) ?

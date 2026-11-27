@@ -373,10 +373,16 @@ extern "C" {
 #define RTE_MBUF_F_TX_OUTER_IPV6    (1ULL << 60)
 
 /**
+ * Disable CRC checksum offload 
+ */
+#define RTE_MBUF_F_TX_NO_CRC_CSUM (1ULL << 63)
+
+/**
  * Bitmask of all supported packet Tx offload features flags,
  * which can be set for packet.
  */
 #define RTE_MBUF_F_TX_OFFLOAD_MASK (    \
+		RTE_MBUF_F_TX_NO_CRC_CSUM | \
 		RTE_MBUF_F_TX_OUTER_IPV6 |	 \
 		RTE_MBUF_F_TX_OUTER_IPV4 |	 \
 		RTE_MBUF_F_TX_OUTER_IP_CKSUM |  \
